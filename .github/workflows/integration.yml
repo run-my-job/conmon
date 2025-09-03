@@ -1,16 +1,10 @@
 name: integration
-on:
-  push:
-    tags:
-      - v*
-    branches:
-      - main
-  pull_request:
+on: push
 
 jobs:
 
   conmon:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
@@ -23,7 +17,7 @@ jobs:
           sudo make test-binary
 
   cri-o:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
@@ -44,6 +38,6 @@ jobs:
     needs:
       - conmon
       - cri-o
-    runs-on: ubuntu-24.04
+    runs-on: puzl-ubuntu-24.04
     steps:
-    - run: echo "All jobs completed"
+      - run: echo "All jobs completed"
